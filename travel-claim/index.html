@@ -161,6 +161,10 @@ input:focus,select:focus{outline:2px solid var(--orange);outline-offset:-1px;bor
 .btn.warn{border-color:#c0392b;color:#c0392b}
 .status{min-height:1.5em;font-size:14px;font-weight:600;color:var(--good);margin:10px 0 0}
 .status.bad{color:#a14b00}
+.mailhelp{border-left:4px solid var(--orange);background:var(--amber);color:#3d2a08;border-radius:0 8px 8px 0;padding:12px 16px;margin-top:10px;font-size:15px}
+.mailhelp p{margin:0 0 8px}
+.mailhelp .mh-small{font-size:13.5px;color:var(--brown)}
+.mailhelp .acts{margin-top:6px}
 #fallback{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:44px;display:flex;align-items:center}
@@ -192,7 +196,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:1
 </style>
 <section class="card send">
   <h2 class="noprint"><i>4</i> Send your claim</h2>
-  <p class="how noprint">Tap <b>Email claim</b> to send your claim as a PDF to <b>accounts@expyro.com</b> from your own email. On a phone, pick your email app and put accounts@expyro.com in the To box. On a laptop, the PDF downloads and a new email opens: attach the PDF and press send. Add any receipts to the same email. Claims are submitted monthly.</p>
+  <p class="how noprint">Tap <b>Email claim</b> to send your claim as a PDF to <b>accounts@expyro.com</b> from your own email. On a phone, pick your email app and put accounts@expyro.com in the To box. On a laptop, an email file downloads: open it and Outlook starts a new email to accounts@expyro.com with the PDF attached. Add any receipts to the same email and press send. Claims are submitted monthly.</p>
   <div class="acts noprint">
     <button type="button" class="btn pri" id="email">Email claim</button>
     <button type="button" class="btn" id="copy">Copy claim</button>
@@ -201,6 +205,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:1
     <button type="button" class="btn" id="clear">Clear all rows</button>
   </div>
   <p class="status noprint" id="status" aria-live="polite"></p>
+  <div class="mailhelp noprint" id="mailhelp" hidden>
+    <p><b>Nearly done.</b> Your claim has downloaded as an email file called <b id="mh-file"></b>. Open it from your browser's downloads, or from your Downloads folder, and Outlook starts a new email to accounts@expyro.com with your claim PDF attached. Check it and press send.</p>
+    <p class="mh-small">If it opens as an email you can't send, save the PDF, open a blank email and attach the PDF to it.</p>
+    <div class="acts">
+      <button type="button" class="btn" id="mh-again">Download the email again</button>
+      <button type="button" class="btn" id="mh-pdf">Save the PDF</button>
+      <button type="button" class="btn" id="mh-mail">Open a blank email</button>
+    </div>
+  </div>
   <textarea id="fallback" class="noprint" readonly hidden aria-label="Claim text to copy"></textarea>
   <details class="noprint">
     <summary>Show the claim as text</summary>
@@ -457,7 +470,7 @@ const renderMode=()=>{
 };
 
 const snap=()=>{try{if(window.claude&&window.claude.hot)window.claude.hot.snapshot(()=>S)}catch(e){}};
-const update=()=>{recalc();persist();snap()};
+const update=()=>{recalc();persist();snap();const mh=document.getElementById('mailhelp');if(mh)mh.hidden=true};
 const say=(msg,bad)=>{const s=$('status');s.textContent=msg;s.className='status'+(bad?' bad':'')};
 
 const onDetail=e=>{
@@ -597,17 +610,41 @@ $('print').addEventListener('click',()=>{try{window.print()}catch(e){say('Printi
 const ADDR='accounts@expyro.com';
 const hasRows=()=>S.rows[S.mode].some(r=>num(r.miles)>0||num(r.eachway)>0);
 const mailto=(subject,body)=>{const a=document.createElement('a');a.href='mailto:'+ADDR+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);document.body.appendChild(a);a.click();a.remove()};
+const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const wrap76=s=>s.replace(/.{1,76}/g,'$&\r\n');
+const u8b64=s=>b64(new TextEncoder().encode(s).buffer);
+const ascii=s=>String(s).normalize('NFKD').replace(/[^\x20-\x7e]/g,'').replace(/["\\]/g,'');
+const makeEml=(subject,body,pdfName,pdfBuf)=>{
+  const B='----=_Expyro_'+Date.now().toString(36),fn=ascii(pdfName);
+  return ['To: '+ADDR,'Subject: =?UTF-8?B?'+u8b64(subject)+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+B+'"','',
+    '--'+B,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap76(u8b64(body.replace(/\n/g,'\r\n'))),
+    '--'+B,'Content-Type: application/pdf; name="'+fn+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+fn+'"','',wrap76(b64(pdfBuf)),
+    '--'+B+'--',''].join('\r\n');
+};
+let last=null;
+$('mh-again').addEventListener('click',()=>{if(last)save(last.emlName,last.eml,'message/rfc822')});
+$('mh-pdf').addEventListener('click',()=>{if(last)save(last.name,last.blob,'application/pdf')});
+$('mh-mail').addEventListener('click',()=>{if(last)mailto(last.subject,last.body)});
 $('email').addEventListener('click',()=>{
+  $('mailhelp').hidden=true;
   if(!S.who){say('Add your name in Claim details first.',true);$('who').focus();return}
   if(!hasRows()){say('Add at least one journey or site visit first.',true);return}
   if(!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API&&window.jspdf.jsPDF.API.autoTable)){say('The PDF tool has not loaded yet. Check your connection and try again, or use Copy claim.',true);return}
   const o=compute(),c=MODES[S.mode],name=fname('pdf');
-  let blob;
-  try{blob=makePdf(o).output('blob')}catch(e){say('Could not make the PDF. Use Copy claim instead.',true);return}
+  let doc;
+  try{doc=makePdf(o)}catch(e){say('Could not make the PDF. Use Copy claim instead.',true);return}
+  const blob=doc.output('blob');
   const subject='Travel claim, '+S.who+', '+fmtMonth(S.period);
   const body='Hello,\n\nPlease find attached my travel claim for '+fmtMonth(S.period)+'.\n\n'+c.claim+': '+money(o.claim)+'\n\nThanks,\n'+S.who;
   const file=new File([blob],name,{type:'application/pdf'});
-  const desk=()=>{save(name,blob,'application/pdf');mailto(subject,body);say('Your PDF has downloaded and a new email to '+ADDR+' has opened. Attach the PDF ('+name+') and press send.')};
+  const desk=()=>{
+    const emlName=name.replace(/\.pdf$/,'.eml');
+    last={name:name,blob:blob,subject:subject,body:body,emlName:emlName,eml:makeEml(subject,body,name,doc.output('arraybuffer'))};
+    save(emlName,last.eml,'message/rfc822');
+    $('mh-file').textContent=emlName;
+    $('mailhelp').hidden=false;
+    say('');
+  };
   let canFiles=false;
   try{canFiles=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
   if(matchMedia('(pointer:coarse)').matches&&canFiles){
