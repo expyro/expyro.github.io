@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expyro Expenses Claim</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#002A3A;--orange:#FF9E1B;--paper:#f6f7f8;--line:#d9dee1;--soft:#e9edef;--ink:#1b2a31;--muted:#5d6b72;--good:#1f7a4d;--amber:#fff7ea;--brown:#6b4b13}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Manrope,system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-family:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif}
+a{color:var(--navy);font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--navy);color:#fff;margin-bottom:20px}
+.hd{max-width:1100px;margin:0 auto;padding:24px 16px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:48px;height:48px;flex:none;border-radius:8px;background:var(--orange);color:var(--navy);display:grid;place-items:center;font:800 30px/1 'Big Shoulders Display',sans-serif}
+h1{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:clamp(26px,6vw,38px);line-height:1}
+.sub{font-size:13px;color:#a9c8d4;margin-top:5px}
+.tag{font-size:13px;color:#a9c8d4;line-height:1.45}
+.tag b{display:block;color:#fff;font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;margin-bottom:18px}
+.card h2{margin:0 0 14px;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.card h2 i{font:700 12px/1 Manrope,sans-serif;font-style:normal;background:var(--navy);color:#fff;border-radius:5px;padding:4px 7px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mode{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 13px;cursor:pointer;min-height:44px}
+.mode:hover{border-color:var(--orange)}
+.mode[aria-pressed=true]{border-color:var(--navy);background:#eef5f8;box-shadow:inset 0 0 0 1px var(--navy)}
+.mode b{display:block;font-size:14px;color:var(--navy);line-height:1.25}
+.mode span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mode small{display:block;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#b56500}
+@media(max-width:760px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+.lb{display:block;font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+input[type=text],input[type=number],input[type=date],select{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:var(--orange)}
+.hint{font-size:13px;margin-top:6px;color:var(--good);font-weight:600}
+.hint.off{color:#a14b00}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.55}
+.reminder{border-left:4px solid var(--orange);background:var(--amber);color:var(--brown);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;margin:0 0 18px;line-height:1.55}
+.reminder b{color:#3d2a08}
+.total{background:var(--navy);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;padding:22px 24px;margin-bottom:10px}
+.bits{display:flex;gap:14px 30px;flex-wrap:wrap}
+.bits div{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#a9c8d4}
+.bits b{display:block;font:700 26px/1.05 'Big Shoulders Display',sans-serif;color:#fff;text-transform:none;letter-spacing:0;margin-top:3px}
+.claim{text-align:right}
+.claim div{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--orange);font-weight:700}
+.claim b{display:block;font:800 clamp(40px,9vw,54px)/1 'Big Shoulders Display',sans-serif;margin-top:4px}
+@media(max-width:600px){.claim{text-align:left}}
+.disc{font-size:14px;color:var(--brown);background:var(--amber);border-left:4px solid var(--orange);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 18px}
+.how{margin:0;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:46px;font-weight:700;font-size:15px;border-radius:9px;padding:11px 20px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy)}
+.btn:hover{border-color:var(--navy)}
+.btn.pri{background:var(--orange);border-color:var(--orange)}
+.btn.pri:hover{filter:brightness(.96)}
+.btn.warn{border-color:#c0392b;color:#c0392b}
+.status{min-height:1.5em;font-size:14px;font-weight:600;color:var(--good);margin:10px 0 0}
+.status.bad{color:#a14b00}
+.mailhelp{border-left:4px solid var(--orange);background:var(--amber);color:#3d2a08;border-radius:0 8px 8px 0;padding:12px 16px;margin-top:10px;font-size:15px}
+.mailhelp p{margin:0 0 8px}
+.mailhelp .mh-small{font-size:13.5px;color:var(--brown)}
+.mailhelp .acts{margin-top:6px}
+#fallback{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:44px;display:flex;align-items:center}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--soft);border-radius:8px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:4px 0 0}
+
+.decl{font-size:14px;color:var(--muted);margin:16px 0 0}
+.modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.modes{grid-template-columns:minmax(0,1fr)}}
+.grid{align-items:end}
+.wide{grid-column:span 2}.full{grid-column:1/-1}
+@media(max-width:420px){.wide{grid-column:auto}}
+textarea.t{width:100%;min-height:76px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;resize:vertical;display:block}
+.exp{border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.exh{display:flex;align-items:stretch;background:var(--paper)}
+.tog{flex:1;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;padding:12px 14px;min-height:56px;cursor:pointer}
+.tog i{font:700 13px/1 Manrope,sans-serif;background:var(--navy);color:#fff;border-radius:5px;padding:6px 8px}
+.tog .n{flex:1}.tog .n b{display:block;color:var(--navy);line-height:1.3;overflow-wrap:anywhere}.tog .n span{font-size:13px;color:var(--muted)}
+.tog .a{font:700 22px/1 'Big Shoulders Display',sans-serif;color:var(--navy)}
+.tog::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-5px 4px 0 2px;flex:none}
+.tog[aria-expanded=true]::after{transform:rotate(225deg);margin-top:5px}
+@media(max-width:560px){.tog{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px}.tog .a{grid-column:2;grid-row:2}.tog::after{grid-column:3;grid-row:1}}
+.del{width:48px;border:0;border-left:1px solid var(--line);background:none;color:var(--muted);font-size:22px;cursor:pointer}
+.del:hover{background:#fbe7e3;color:#c0392b}
+.exb{padding:4px 16px 18px}
+.exb h3{margin:20px 0 12px;font-size:15px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--soft);padding-bottom:6px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--navy)}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;border:0;margin:0;padding:0}
+@media(max-width:760px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.works{grid-template-columns:minmax(0,1fr)}}
+.small{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer}
+.small:hover{border-color:var(--navy)}
+.rcs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rc{width:112px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.rc img,.rc .doc{width:112px;height:112px;object-fit:cover;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;background:var(--paper);font-weight:700;color:var(--navy)}
+.rc button{border:0;background:none;color:#a93226;font-weight:700;font-size:13px;min-height:36px;padding:0;cursor:pointer;text-decoration:underline}
+.pick{display:inline-flex;align-items:center;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick:focus-within{outline:3px solid var(--orange);outline-offset:2px}
+.need{margin:18px 0 0;border-left:4px solid var(--orange);background:var(--amber);color:var(--brown);border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px}
+.need ul{margin:4px 0 0;padding-left:20px}
+.need.ok{border-color:var(--good);background:#edf7f1;color:#1a5e3c;font-weight:600}
+.add{min-height:46px;border:1px dashed #aab5ba;background:var(--paper);color:var(--navy);font-weight:700;border-radius:8px;padding:9px 16px;cursor:pointer;width:100%}
+.add:hover{border-color:var(--orange)}
+.lb em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+.rules{margin:0;padding-left:20px;font-size:15px}.rules li{margin:5px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="brand">
+      <div class="mark">E</div>
+      <div>
+        <h1>Expenses claim</h1>
+        <div class="sub">Expyro Fire Safety Group | Card Usage Policy</div>
+      </div>
+    </div>
+    <div class="tag"><b>For card holders and anyone claiming expenses</b>Fuel or mileage? Use the <a style="color:#fff" href="../travel-claim/">travel claim calculator</a> instead</div>
+  </div>
+</header>
+<div class="wrap">
+<section class="card">
+  <h2><i>1</i> How did you pay</h2>
+  <div class="modes" id="modes">
+    <button type="button" class="mode" data-m="card"><b>Expyro expense card</b><span>The Monzo card issued to you</span></button>
+    <button type="button" class="mode" data-m="own"><b>My own money</b><span>Own card or cash, to be paid back</span></button>
+  </div>
+  <div class="grid" style="margin-top:16px"><div class="wide"><label class="lb" for="who">Your name</label><input type="text" id="who" autocomplete="name"></div><div class="wide"><label class="lb" for="role">You are</label><select id="role"><option value="">Choose</option><option>Employee</option><option>Contractor</option><option>Director</option><option>Other</option></select></div></div>
+</section>
+<div class="reminder" id="reminder"></div>
+<section class="card">
+  <h2><i>2</i> What you spent</h2>
+  <div id="items"></div>
+  <button type="button" class="add" id="add">+ Add another expense</button>
+</section>
+<div class="total">
+  <div class="bits" id="bits"></div>
+  <div class="claim"><div id="claim-k"></div><b id="claim-v">£0.00</b></div>
+</div>
+<section class="card">
+  <h2><i>3</i> Send it</h2>
+  <p class="how">Tap <b>Email claim</b> to send everything, with your receipts, to <b>accounts@expyro.com</b> from your own email. On a phone, pick your email app and put accounts@expyro.com in the To box. On a laptop, an email file downloads: open it and Outlook starts a new email with the claim attached.</p>
+  <div id="allneed"></div>
+  <div class="acts">
+    <button type="button" class="btn pri" id="email">Email claim</button>
+    <button type="button" class="btn" id="pdf">Save as PDF</button>
+    <button type="button" class="btn" id="copy">Copy as text</button>
+    <button type="button" class="btn" id="csv">Download CSV</button>
+    <button type="button" class="btn" id="clear">Start a new claim</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="mailhelp" id="mailhelp" hidden>
+    <p><b>Nearly done.</b> Your claim has downloaded as an email file called <b id="mh-file"></b>. Open it from your Downloads and Outlook starts a new email to accounts@expyro.com with the claim attached. Check it and press send.</p>
+    <p class="mh-small">If it opens as an email you can't send, save the PDF, open a blank email and attach the PDF to it.<span id="mh-extra"></span></p>
+    <div class="acts">
+      <button type="button" class="btn" id="mh-again">Download the email again</button>
+      <button type="button" class="btn" id="mh-pdf">Save the PDF</button>
+      <button type="button" class="btn" id="mh-mail">Open a blank email</button>
+    </div>
+  </div>
+  <textarea id="fallback" readonly hidden aria-label="Claim text to copy"></textarea>
+  <p class="decl" id="decl"></p>
+  <p class="decl">Your answers and receipts stay on this device until you send them.</p>
+</section>
+<section class="card">
+  <h2>The rules in short</h2>
+  <ul class="rules">
+    <li>Business spend only. No personal purchases, even if you mean to pay it back. That includes lunch for yourself because you are away from the office.</li>
+    <li>No alcohol, gambling, cash withdrawals, money transfers, gift cards or personal subscriptions.</li>
+    <li>A Director must approve these before you spend: client entertainment, client related costs, accommodation, training, certification fees and any single purchase above £1,000.</li>
+    <li>Receipts must be itemised. A card machine slip is not enough if an itemised receipt is available.</li>
+    <li><b>Card holders: complete this form for everything you spend on your expense card. If it is not completed, your card may be frozen until it is.</b></li>
+    <li>If you are unsure, ask before you spend.</li>
+  </ul>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ADDR='accounts@expyro.com';
+const MODES={
+  card:{name:'Expyro expense card',claim:'Total card spend',line:'Paid on the Expyro expense card. Nothing to pay back.',
+    reminder:'<b>Send this by the end of the same working day.</b> Upload each receipt to Monzo as well. <b>If this form is not completed, your card may be frozen until it is.</b>'},
+  own:{name:'Own money',claim:'Amount to pay back',line:'Paid with own money. To be paid back to the claimant.',
+    reminder:'<b>The same rules apply as on an Expyro card.</b> You can only claim legitimate business spend, with a receipt, and with approval beforehand where it is needed.'}
+};
+const CATS=['Client entertainment','Managing agent admin fee','Meeting hospitality','Travel: train, Tube, bus or taxi','Parking','Accommodation','Materials','Tools','Training','Certification or compliance fee','Something else'];
+const PRE=['Client entertainment','Managing agent admin fee','Accommodation','Training','Certification or compliance fee'];
+const CLIENT=['Client entertainment','Managing agent admin fee'];
+const WORKS=['Fire risk assessments','Door inspections','Remedials','Replacement doorsets','Fire stopping','No specific work yet'];
+const NOWORK=WORKS[5];
+const NOREC=['Contactless travel, no receipt issued','Copy requested from the supplier','Receipt lost','Other'];
+const CK=['co','cname','crole','ccontact','dm','signoff','rel','works','blocks','value','current','quoting'];
+
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+const p=v=>Math.round(num(v)*100);
+const money=x=>'£'+(x/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ordn=d=>{const s=['th','st','nd','rd'],v=d%100;return d+(s[(v-20)%10]||s[v]||s[0])};
+const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?ordn(+m[3])+' '+MONTHS[+m[2]-1]+' '+m[1]:''};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const has=v=>!!String(v||'').trim();
+
+const blank=()=>({id:uid(),open:true,date:'',amount:'',merchant:'',cat:'',reason:'',asked:'',charge:'',jref:'',jsite:'',jclient:'',appr:'',by:'',on:'',rec:[],norec:'',norecwhy:'',cl:false,co:'',cname:'',crole:'',ccontact:'',dm:'',signoff:'',rel:'',works:[],blocks:'',value:'',current:'',quoting:''});
+const defaults=()=>({mode:'card',who:'',role:'',items:[blank()]});
+const KEY='expyro-expenses-v1';
+let S=defaults();
+const F={}; /* receipt files by id: {name,type,data,w,h} */
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* receipts are kept in IndexedDB so a phone reloading the page does not lose them */
+const db=new Promise(res=>{try{const q=indexedDB.open(KEY,1);q.onupgradeneeded=()=>q.result.createObjectStore('r');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+const dbDo=async(mode,fn)=>{const d=await db;if(!d)return null;return new Promise(res=>{try{const t=d.transaction('r',mode),q=fn(t.objectStore('r'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>res(null)}catch(e){res(null)}})};
+
+const isClient=r=>CLIENT.includes(r.cat)||r.cl;
+const needsAppr=r=>PRE.includes(r.cat)||p(r.amount)>100000;
+const started=r=>['date','amount','merchant','cat','reason'].some(k=>has(r[k]))||r.rec.length>0;
+const live=()=>S.items.filter(started);
+/* core: must be there before sending. rest: can be sent as "to follow". */
+const core=r=>{const o=[];
+  if(!has(r.date))o.push('Date');if(!p(r.amount))o.push('Amount');if(!has(r.merchant))o.push('Where you spent it');if(!r.cat)o.push('What it was for');if(!has(r.reason))o.push('Reason for the spend');return o};
+const rest=r=>{const o=[];
+  if(!r.charge)o.push('Job or overhead');
+  if(r.charge==='job'){const j=[['jref','job reference'],['jsite','site address'],['jclient','client']].filter(x=>!has(r[x[0]])).map(x=>x[1]);if(j.length)o.push('Job details: '+j.join(', '))}
+  if(needsAppr(r)){if(r.appr==='No')o.push('This needed Director approval beforehand. Get written approval from a Director and send it to accounts');else if(r.appr!=='Yes')o.push('Whether a Director approved it beforehand');}
+  if(r.appr==='Yes'&&!has(r.by))o.push('Which Director approved it');
+  if(!r.rec.length){if(!r.norec)o.push('Receipt, or why there isn\'t one');else if(r.norec===NOREC[1])o.push('Copy receipt from the supplier');else if((r.norec===NOREC[2]||r.norec===NOREC[3])&&!has(r.norecwhy))o.push('What happened to the receipt')}
+  if(isClient(r)){
+    if(!has(r.co))o.push('Client');
+    const c=[['cname','name'],['crole','role'],['ccontact','contact details']].filter(x=>!has(r[x[0]])).map(x=>x[1]);if(c.length)o.push('Who you dealt with: '+c.join(', '));
+    if(!r.dm)o.push('Whether they are the decision maker');else if(r.dm==='No'&&!has(r.signoff))o.push('Who signs off');
+    if(!r.rel)o.push('New or existing client');
+    if(!r.works.length)o.push('What work we are going for');
+    else if(!r.works.includes(NOWORK)){
+      if(!has(r.blocks))o.push('How many buildings or blocks');if(!has(r.value))o.push('Rough value');
+      if(!has(r.current))o.push('Who they use now');if(!has(r.quoting))o.push('Whether anyone else is quoting')}
+  }
+  return o};
+
+const fid=(r,k)=>k+'-'+r.id;
+const lab=(r,k,t,opt)=>'<label class="lb" for="'+fid(r,k)+'">'+t+(opt?' <em>(optional)</em>':'')+'</label>';
+const inp=(r,k,t,o)=>{o=o||{};return '<div class="'+(o.c||'')+'">'+lab(r,k,t,o.opt)+'<input id="'+fid(r,k)+'" data-k="'+k+'" type="'+(o.type||'text')+'" value="'+esc(r[k])+'"'+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+(o.x||'')+'></div>'};
+const sel=(r,k,t,opts,c)=>'<div class="'+(c||'')+'">'+lab(r,k,t)+'<select id="'+fid(r,k)+'" data-k="'+k+'"><option value="">Choose</option>'+opts.map(x=>{const v=Array.isArray(x)?x:[x,x];return '<option value="'+esc(v[0])+'"'+(r[k]===v[0]?' selected':'')+'>'+esc(v[1])+'</option>'}).join('')+'</select></div>';
+const chk=(r,k,t)=>'<label class="chk"><input type="checkbox" id="'+fid(r,k)+'" data-k="'+k+'"'+(r[k]?' checked':'')+'>'+t+'</label>';
+
+const recHTML=r=>'<div class="rcs">'+r.rec.map(id=>{const f=F[id];if(!f)return '';return '<div class="rc">'+(f.w?'<img alt="Receipt '+esc(f.name)+'" src="'+f.data+'">':'<div class="doc">PDF</div>')+esc(f.name)+'<br><button type="button" data-rmrec="'+id+'" aria-label="Remove receipt '+esc(f.name)+'">Remove</button></div>'}).join('')+'</div>'
+  +'<label class="small pick"><input type="file" data-file accept="image/jpeg,image/png,image/webp,application/pdf" multiple>'+(r.rec.length?'Add another receipt':'Add a photo or PDF of the receipt')+'</label>';
+
+const body=(r,i)=>{
+  const today=iso(new Date());
+  let h='<h3>The spend</h3><div class="grid">'
+    +inp(r,'date','Date',{type:'date',x:' max="'+today+'"'})
+    +inp(r,'amount','Amount, £',{type:'number',x:' inputmode="decimal" min="0" step="0.01"',ph:'0.00'})
+    +inp(r,'merchant','Where you spent it',{c:'wide',ph:'Shop, venue or supplier'})
+    +sel(r,'cat','What was it for?',CATS,'wide')
+    +inp(r,'asked','Who asked for it, if not you',{c:'wide',opt:1})
+    +'<div class="full">'+lab(r,'reason','Reason for the spend')+'<textarea class="t" id="'+fid(r,'reason')+'" data-k="reason" placeholder="What it was and why Expyro needed it">'+esc(r.reason)+'</textarea></div>';
+  h+=sel(r,'charge','Job or overhead?',[['job','A job'],['overhead','Overhead, not for one job']],'wide');
+  if(r.charge==='job')h+=inp(r,'jref','Job reference')+inp(r,'jclient','Job client')+inp(r,'jsite','Site address',{c:'full'});
+  h+='</div><h3>Approval</h3><div class="grid">'+sel(r,'appr','Did a Director approve it beforehand?',['Yes','No'],'wide');
+  if(r.appr==='Yes')h+=inp(r,'by','Which Director?')+inp(r,'on','When?',{type:'date',opt:1,x:' max="'+today+'"'});
+  h+='</div>';
+  h+='<h3>Receipt</h3>'+recHTML(r);
+  if(!r.rec.length){h+='<div class="grid" style="margin-top:14px">'+sel(r,'norec','No receipt? Say why',NOREC,'wide');if(r.norec)h+=inp(r,'norecwhy','More detail',{c:'wide',opt:r.norec===NOREC[0]||r.norec===NOREC[1]});h+='</div>'}
+  if(!CLIENT.includes(r.cat))h+='<div style="margin-top:14px">'+chk(r,'cl','This was for a client or prospect')+'</div>';
+  if(isClient(r)){
+    const seen={},from=S.items.map((x,j)=>({x,j})).filter(o=>o.x!==r&&isClient(o.x)&&has(o.x.co)&&!seen[o.x.co]&&(seen[o.x.co]=1));
+    h+='<h3>The client</h3>';
+    if(from.length&&!has(r.co))h+='<div class="acts" style="margin:0 0 14px">'+from.map(o=>'<button type="button" class="small" data-same="'+o.x.id+'">Same as expense '+(o.j+1)+': '+esc(o.x.co)+'</button>').join('')+'</div>';
+    h+='<div class="grid">'+inp(r,'co','Who is the client?',{c:'wide',ph:'Company'})+inp(r,'cname','Who did you deal with?',{ph:'Name'})+inp(r,'crole','Their role')
+      +inp(r,'ccontact','Their contact details',{c:'wide',ph:'Email or phone'})+sel(r,'rel','New or existing client?',['New client','We already work for them'],'wide')
+      +sel(r,'dm','Are they the decision maker?',['Yes','No'],'wide')+(r.dm==='No'?inp(r,'signoff','Who else signs off?',{c:'wide'}):'')+'</div>'
+      +'<h3>The opportunity</h3><fieldset class="works"><legend class="lb">What work are we going for?</legend>'+WORKS.map((w,n)=>'<label class="chk"><input type="checkbox" id="'+fid(r,'w'+n)+'" data-w="'+n+'"'+(r.works.includes(w)?' checked':'')+'>'+w+'</label>').join('')+'</fieldset>';
+    if(!r.works.includes(NOWORK))h+='<p class="note" style="margin:6px 0 12px">Put TBC if you don\'t know yet.</p><div class="grid">'+inp(r,'blocks','How many buildings or blocks?')+inp(r,'value','Rough value')+inp(r,'current','Who are they using now?')+inp(r,'quoting','Is anyone else quoting?')+'</div>';
+  }
+  return h+'<div data-need></div>';
+};
+const headBits=r=>{const n=core(r).length+rest(r).length;return {t:has(r.merchant)?r.merchant:'New expense',s:!started(r)?'Fill in the details':[fmtDate(r.date),n?n+(n===1?' thing':' things')+' still needed':'Complete'].filter(Boolean).join(' | '),a:p(r.amount)?money(p(r.amount)):''}};
+const itemHTML=(r,i)=>'<div class="exp" data-id="'+r.id+'"><div class="exh"><button type="button" class="tog" aria-expanded="'+r.open+'"><i>'+(i+1)+'</i><span class="n"><b></b><span></span></span><span class="a"></span></button><button type="button" class="del" aria-label="Remove expense '+(i+1)+'">×</button></div>'+(r.open?'<div class="exb">'+body(r,i)+'</div>':'')+'</div>';
+const render=()=>{
+  const a=document.activeElement&&document.activeElement.id;
+  $('items').innerHTML=S.items.map(itemHTML).join('');
+  if(a&&$(a)&&$('items').contains($(a)))$(a).focus();
+  recalc();
+};
+const recalc=()=>{
+  S.items.forEach(r=>{
+    const el=document.querySelector('.exp[data-id="'+r.id+'"]');if(!el)return;
+    const b=headBits(r);el.querySelector('.n b').textContent=b.t;el.querySelector('.n span').textContent=b.s;el.querySelector('.a').textContent=b.a;
+    const nd=el.querySelector('[data-need]');if(!nd)return;
+    const l=core(r).concat(rest(r));
+    nd.innerHTML=!started(r)?'':l.length?'<div class="need"><b>Still needed</b><ul>'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'<div class="need ok">This expense is complete.</div>';
+  });
+  const L=live(),tot=L.reduce((s,r)=>s+p(r.amount),0),left=L.filter(r=>core(r).length+rest(r).length).length;
+  $('bits').innerHTML=[['Expenses',L.length],['With a receipt',L.filter(r=>r.rec.length).length],['To finish',left]].map(b=>'<div>'+b[0]+'<b>'+b[1]+'</b></div>').join('');
+  $('claim-k').textContent=MODES[S.mode].claim;$('claim-v').textContent=money(tot);
+  $('allneed').innerHTML=left?'<div class="need" style="margin-top:12px">'+(left===1?'One expense still needs':left+' expenses still need')+' some details. You can send the claim now and anything missing will be listed on it as "to follow".'+(S.mode==='own'?'':' Your card may be frozen until everything is in.')+'</div>':'';
+};
+const DECL='I confirm this spend was wholly and exclusively for Expyro business, the details are accurate, and it includes no personal purchases or prohibited items.';
+const renderAll=()=>{
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===S.mode)));
+  $('who').value=S.who;$('role').value=S.role;$('reminder').innerHTML=MODES[S.mode].reminder;$('decl').textContent=DECL;
+  render();
+};
+const say=(m,bad)=>{$('status').textContent=m;$('status').className='status'+(bad?' bad':'')};
+const touch=()=>{persist();$('mailhelp').hidden=true};
+const itemOf=t=>{const el=t.closest('.exp');return el&&S.items.find(r=>r.id===el.dataset.id)};
+
+$('who').addEventListener('input',e=>{S.who=e.target.value;touch()});
+$('role').addEventListener('change',e=>{S.role=e.target.value;touch();say('')});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;S.mode=b.dataset.m;renderAll();touch();say('')});
+$('items').addEventListener('input',e=>{const t=e.target,r=itemOf(t),k=t.dataset.k;if(!r||!k||t.type==='checkbox'||t.tagName==='SELECT')return;r[k]=t.value;recalc();touch()});
+$('items').addEventListener('change',e=>{
+  const t=e.target,r=itemOf(t);if(!r)return;
+  if(t.dataset.file!==undefined){addFiles(r,[...t.files]);return}
+  if(t.dataset.w!==undefined){const w=WORKS[+t.dataset.w];r.works=t.checked?(w===NOWORK?[w]:r.works.filter(x=>x!==NOWORK).concat(w)):r.works.filter(x=>x!==w);r.works.sort((a,b)=>WORKS.indexOf(a)-WORKS.indexOf(b));render();touch();return}
+  const k=t.dataset.k;if(!k)return;
+  if(t.type==='checkbox')r[k]=t.checked;else r[k]=t.value;
+  if(t.type==='checkbox'||t.tagName==='SELECT')render();else recalc();
+  touch();
+});
+let armedDel=null;
+$('items').addEventListener('click',e=>{
+  const t=e.target,r=itemOf(t);if(!r)return;
+  if(t.closest('.tog')){r.open=!r.open;render();const b=document.querySelector('.exp[data-id="'+r.id+'"] .tog');if(b)b.focus();persist();return}
+  if(t.closest('.del')){
+    if(started(r)&&armedDel!==r.id){armedDel=r.id;say('');t.textContent='Sure?';t.style.cssText='font-size:13px;font-weight:700;color:#c0392b;width:60px';setTimeout(()=>{if(armedDel===r.id){armedDel=null;if(t.isConnected){t.textContent='×';t.style.cssText=''}}},4000);return}
+    armedDel=null;r.rec.forEach(dropFile);S.items=S.items.filter(x=>x!==r);if(!S.items.length)S.items.push(blank());render();touch();return}
+  if(t.dataset.rmrec){dropFile(t.dataset.rmrec);r.rec=r.rec.filter(x=>x!==t.dataset.rmrec);render();touch();return}
+  if(t.dataset.same){const s=S.items.find(x=>x.id===t.dataset.same);if(s)CK.forEach(k=>r[k]=Array.isArray(s[k])?s[k].slice():s[k]);render();touch()}
+});
+$('add').addEventListener('click',()=>{S.items.forEach(r=>{if(started(r))r.open=false});const r=blank();S.items.push(r);render();touch();const el=document.querySelector('.exp[data-id="'+r.id+'"]');el.scrollIntoView({block:'start'});$(fid(r,'date')).focus({preventScroll:true})});
+
+/* receipts */
+const dropFile=id=>{delete F[id];dbDo('readwrite',s=>s.delete(id))};
+const readURL=f=>new Promise((res,rej)=>{const q=new FileReader();q.onload=()=>res(q.result);q.onerror=rej;q.readAsDataURL(f)});
+const shrink=url=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1700/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);res({data:c.toDataURL('image/jpeg',.8),w,h})};im.onerror=rej;im.src=url});
+const addFiles=async(r,files)=>{
+  const bad=[];
+  for(const f of files){
+    try{
+      const url=await readURL(f);let o;
+      if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){if(f.size>8e6)throw 0;o={name:f.name,type:'application/pdf',data:url}}
+      else o=Object.assign({name:f.name,type:'image/jpeg'},await shrink(url));
+      const id=uid();F[id]=o;r.rec.push(id);dbDo('readwrite',s=>s.put(o,id));
+    }catch(e){bad.push(f.name)}
+  }
+  render();touch();
+  if(bad.length){const el=document.querySelector('.exp[data-id="'+r.id+'"] .rcs');const m=document.createElement('p');m.className='status bad';m.setAttribute('role','alert');m.textContent='Could not add '+bad.join(', ')+'. Use a JPG or PNG photo, or a PDF under 8MB.';if(el)el.after(m)}
+};
+
+/* outputs */
+const dates=()=>{const d=live().map(r=>r.date).filter(Boolean).sort();return !d.length?'':d[0]===d[d.length-1]?fmtDate(d[0]):fmtDate(d[0])+' to '+fmtDate(d[d.length-1])};
+const chargeT=r=>r.charge==='job'?'Job '+[r.jref,r.jclient,r.jsite].filter(has).join(', '):r.charge==='overhead'?'Overhead':'To follow';
+const apprT=r=>r.appr==='Yes'?'Yes, '+(r.by||'name to follow')+(r.on?', '+fmtDate(r.on):''):r.appr==='No'?(needsAppr(r)?'No, approval needed':'No'):needsAppr(r)?'To follow':'Not needed';
+const recT=r=>r.rec.length?r.rec.length+' attached':r.norec?'None. '+r.norec+(has(r.norecwhy)?': '+r.norecwhy:''):'To follow';
+const reasonT=r=>[r.reason,has(r.asked)?'Requested by '+r.asked:''].filter(has).join('. ').replace(/\.\. /g,'. ');
+const clientRows=r=>{const T='To follow',o=[['Client',r.co||T],['Dealt with',[r.cname,r.crole,r.ccontact].filter(has).join(', ')||T],['Decision maker',r.dm==='No'?'No. Signs off: '+(r.signoff||T.toLowerCase()):r.dm||T],['New or existing',r.rel||T],['Work we are going for',r.works.join(', ')||T]];
+  if(!r.works.includes(NOWORK))o.push(['Buildings or blocks',r.blocks||T],['Rough value',r.value||T],['Using now',r.current||T],['Anyone else quoting',r.quoting||T]);return o};
+const groups=()=>{const g=[];live().forEach((r,i)=>{if(!isClient(r))return;const rows=clientRows(r),k=JSON.stringify(rows),f=g.find(x=>x.k===k);if(f)f.n.push(i+1);else g.push({k,rows,n:[i+1]})});return g};
+const listN=n=>n.length===1?'expense '+n[0]:'expenses '+n.slice(0,-1).join(', ')+' and '+n[n.length-1];
+const total=()=>live().reduce((s,r)=>s+p(r.amount),0);
+const follow=()=>live().map((r,i)=>({n:i+1,m:r.merchant,l:core(r).concat(rest(r))})).filter(x=>x.l.length);
+
+const text=()=>{
+  const L=['EXPYRO EXPENSES CLAIM','Name: '+(S.who||'not entered')+(S.role?' ('+S.role+')':''),'Dates: '+(dates()||'not entered'),MODES[S.mode].line,''];
+  live().forEach((r,i)=>{L.push((i+1)+'. '+[fmtDate(r.date)||'No date',r.merchant||'Supplier not entered',r.cat||'Type not entered',money(p(r.amount))].join(', '),'   Reason: '+(reasonT(r)||'To follow'),'   Charge to: '+chargeT(r),'   Approved beforehand: '+apprT(r),'   Receipt: '+recT(r),'')});
+  groups().forEach(g=>{L.push('Client and opportunity, '+listN(g.n)+':');g.rows.forEach(x=>L.push('   '+x[0]+': '+x[1]));L.push('')});
+  const f=follow();if(f.length){L.push('To follow:');f.forEach(x=>L.push('   Expense '+x.n+': '+x.l.join('; ')));L.push('')}
+  L.push(MODES[S.mode].claim+': '+money(total()));
+  return L.join('\n');
+};
+const cell=v=>{let s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const csv=()=>[['#','Name','Role','Paid with','Date','Supplier','Category','Reason','Requested by','Charge to','Job ref','Job client','Site','Approved beforehand','Approved by','Approved on','Receipt','Client','Contact','Role','Contact details','Decision maker','Signs off','New or existing','Work','Buildings or blocks','Rough value','Using now','Anyone else quoting','To follow','Amount']]
+  .concat(live().map((r,i)=>{const c=isClient(r),v=k=>c?r[k]:'',j=r.charge==='job';return [i+1,S.who,S.role,MODES[S.mode].name,r.date,r.merchant,r.cat,r.reason,r.asked,r.charge==='job'?'Job':r.charge==='overhead'?'Overhead':'',j?r.jref:'',j?r.jclient:'',j?r.jsite:'',r.appr,r.appr==='Yes'?r.by:'',r.appr==='Yes'?r.on:'',recT(r),v('co'),v('cname'),v('crole'),v('ccontact'),v('dm'),c&&r.dm==='No'?r.signoff:'',v('rel'),c?r.works.join('; '):'',v('blocks'),v('value'),v('current'),v('quoting'),core(r).concat(rest(r)).join('; '),(p(r.amount)/100).toFixed(2)]})).concat([[],['Total',(total()/100).toFixed(2)]]).map(r=>r.map(cell).join(',')).join('\r\n');
+
+/* the PDF font only covers western characters */
+const cl=s=>String(s==null?'':s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2010-\u2015]/g,'-').replace(/\u2026/g,'...').normalize('NFC').replace(/[^\n\x20-\x7e\xa0-\xff]/g,c=>c.normalize('NFKD').replace(/[^\x20-\x7e]/g,''));
+const makePdf=()=>{
+  const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+  const W=297,H=210,L=12,m=MODES[S.mode];let y=33;
+  const room=h=>{if(y+h>H-12){doc.addPage();y=18}};
+  const st=(b,s,c)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(s);doc.setTextColor(...c)};
+  const NAVY=[0,42,58],INK=[27,42,49],MUT=[93,107,114],PALE=[169,200,212];
+  doc.setFillColor(...NAVY);doc.rect(0,0,W,24,'F');doc.setFillColor(255,158,27);doc.roundedRect(L,6,12,12,1.5,1.5,'F');
+  st(1,15,NAVY);doc.text('E',L+6,14.6,{align:'center'});st(1,17,[255,255,255]);doc.text('EXPYRO EXPENSES CLAIM',L+17,12.5);
+  st(0,9,PALE);doc.text('Expyro Fire Safety Group | Card Usage Policy',L+17,18);doc.text('Created '+fmtDate(iso(new Date())),W-L,18,{align:'right'});
+  [['Name',(S.who||'Not entered')+(S.role?' ('+S.role+')':'')],['Paid with',m.line],['Dates',dates()||'Not entered']].forEach(q=>{st(1,9.5,MUT);doc.text(q[0],L,y);st(0,9.5,INK);const t=doc.splitTextToSize(cl(q[1]),W-L-50);doc.text(t,L+30,y);y+=5.2*t.length});
+  const tb=o=>{doc.autoTable(Object.assign({margin:{left:L,right:L,top:14,bottom:12},theme:'grid',rowPageBreak:'avoid',styles:{font:'helvetica',fontSize:9,cellPadding:2,textColor:INK,lineColor:[217,222,225],lineWidth:.2,overflow:'linebreak'},headStyles:{fillColor:NAVY,textColor:[255,255,255],fontStyle:'bold'}},o));y=doc.lastAutoTable.finalY+7};
+  tb({startY:y+2,head:[['#','Date','Supplier','Type','Reason','Charge to','Approved beforehand','Receipt','Amount']],
+    body:live().map((r,i)=>[i+1,fmtDate(r.date)||'To follow',r.merchant||'To follow',r.cat||'To follow',reasonT(r)||'To follow',chargeT(r),apprT(r),recT(r),money(p(r.amount))].map(cl)),
+    columnStyles:{0:{cellWidth:9,halign:'center'},1:{cellWidth:25},2:{cellWidth:33},3:{cellWidth:29},5:{cellWidth:35},6:{cellWidth:31},7:{cellWidth:32},8:{cellWidth:23,halign:'right'}}});
+  room(24);doc.setFillColor(...NAVY);doc.rect(L,y,W-2*L,18,'F');
+  [['Expenses',live().length],['With a receipt',live().filter(r=>r.rec.length).length]].forEach((b,i)=>{st(0,7.5,PALE);doc.text(b[0].toUpperCase(),L+6+i*48,y+6.5);st(1,12,[255,255,255]);doc.text(String(b[1]),L+6+i*48,y+13)});
+  st(1,7.5,[255,158,27]);doc.text(m.claim.toUpperCase(),W-L-6,y+6.5,{align:'right'});st(1,18,[255,255,255]);doc.text(money(total()),W-L-6,y+14,{align:'right'});y+=25;
+  const f=follow();
+  if(f.length){room(20);tb({startY:y,head:[[{content:'Still to follow',colSpan:2}]],body:f.map(x=>['Expense '+x.n,cl(x.l.join('\n'))]),headStyles:{fillColor:[255,158,27],textColor:NAVY,fontStyle:'bold'},columnStyles:{0:{cellWidth:28,fontStyle:'bold'}}})}
+  groups().forEach(g=>{room(40);tb({startY:y,head:[[{content:'Client and opportunity, '+listN(g.n),colSpan:2}]],body:g.rows.map(x=>x.map(cl)),columnStyles:{0:{cellWidth:48,fontStyle:'bold'}}})});
+  st(0,9.5,INK);const dl=doc.splitTextToSize('Declaration: '+DECL,W-2*L);room(dl.length*4.5+24);doc.text(dl,L,y);y+=dl.length*4.5+16;
+  doc.setDrawColor(...INK);doc.setLineWidth(.3);doc.line(L,y,L+110,y);doc.line(W-L-110,y,W-L,y);st(0,9,MUT);doc.text('Claimant signature and date',L,y+5);doc.text('Checked by and date',W-L-110,y+5);
+  live().forEach((r,i)=>r.rec.forEach((id,n)=>{const q=F[id];if(!q||!q.w)return;
+    doc.addPage('a4','portrait');st(1,11,NAVY);doc.text(cl('Receipt for expense '+(i+1)+(r.rec.length>1?' ('+(n+1)+' of '+r.rec.length+')':'')+': '+(r.merchant||'')).slice(0,95),12,14);
+    st(0,9.5,MUT);doc.text([fmtDate(r.date),money(p(r.amount))].filter(Boolean).join(', '),12,20);
+    const k=Math.min(186/q.w,258/q.h,.3),w=q.w*k,h=q.h*k;doc.addImage(q.data,'JPEG',12+(186-w)/2,26,w,h)}));
+  return doc;
+};
+const safe=s=>String(s||'').replace(/[^\p{L}\p{N} ._]/gu,'').replace(/\s+/g,' ').trim();
+const fname=x=>['Expyro expenses',safe(S.who),safe(dates())].filter(Boolean).join(' ')+'.'+x;
+const save=(name,data,type)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);say('Saved '+name)}catch(e){say('Download did not work here. Use Copy as text instead.',true)}};
+const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const wrap76=s=>s.replace(/.{1,76}/g,'$&\r\n');
+const u8b64=s=>b64(new TextEncoder().encode(s).buffer);
+const ascii=s=>String(s).normalize('NFKD').replace(/[^\x20-\x7e]/g,'').replace(/["\\]/g,'');
+const pdfReceipts=()=>{const o=[];live().forEach((r,i)=>r.rec.forEach(id=>{const q=F[id];if(q&&!q.w)o.push({name:'Receipt expense '+(i+1)+' '+(safe(q.name)||'receipt.pdf'),b:q.data.split(',')[1]})}));return o};
+const makeEml=(subject,bodyT,atts)=>{
+  const B='----=_Expyro_'+Date.now().toString(36);
+  return ['To: '+ADDR,'Subject: =?UTF-8?B?'+u8b64(subject)+'?=','X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+B+'"','',
+    '--'+B,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap76(u8b64(bodyT.replace(/\n/g,'\r\n')))]
+    .concat(...atts.map(a=>['--'+B,'Content-Type: application/pdf; name="'+ascii(a.name)+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+ascii(a.name)+'"','',wrap76(a.b)]))
+    .concat('--'+B+'--','').join('\r\n');
+};
+const openItem=r=>{r.open=true;render();const k=[['date',has(r.date)],['amount',p(r.amount)],['merchant',has(r.merchant)],['cat',r.cat],['reason',has(r.reason)]].find(x=>!x[1]);if(k)$(fid(r,k[0])).focus()};
+const ready=()=>{
+  if(!has(S.who)){say('Add your name at the top first.',true);$('who').focus();return false}
+  if(!S.role){say('Choose whether you are an employee or a contractor first.',true);$('role').focus();return false}
+  if(!live().length){say('Add at least one expense first.',true);openItem(S.items[0]);return false}
+  const r=live().find(x=>core(x).length);
+  if(r){say('Expense '+(S.items.indexOf(r)+1)+' needs: '+core(r).join(', ')+'.',true);openItem(r);return false}
+  if(!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API.autoTable)){say('The PDF tool has not loaded yet. Check your connection and try again, or use Copy as text.',true);return false}
+  return true;
+};
+const build=()=>{try{return makePdf()}catch(e){console.error(e);say('Could not make the PDF. Use Copy as text instead.',true);return null}};
+let last=null;
+const mailto=(s,b)=>{const a=document.createElement('a');a.href='mailto:'+ADDR+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);document.body.appendChild(a);a.click();a.remove()};
+$('mh-again').addEventListener('click',()=>{if(last)save(last.eml,last.src,'message/rfc822')});
+$('mh-pdf').addEventListener('click',()=>{if(last)save(last.name,last.blob,'application/pdf')});
+$('mh-mail').addEventListener('click',()=>{if(last)mailto(last.subject,last.body)});
+$('pdf').addEventListener('click',()=>{if(!ready())return;const d=build();if(d){save(fname('pdf'),d.output('blob'),'application/pdf');if(pdfReceipts().length)say('Saved. Your PDF receipts are not inside this file, so send them with it.')}});
+$('csv').addEventListener('click',()=>{if(!live().length){say('Add at least one expense first.',true);return}save(fname('csv'),'\ufeff'+csv(),'text/csv')});
+$('copy').addEventListener('click',async()=>{const t=text(),f=$('fallback');f.hidden=true;try{await navigator.clipboard.writeText(t);say('Copied. Paste it into an email and attach your receipts.')}catch(e){f.value=t;f.hidden=false;f.focus();f.select();say('Copying is blocked here, so the claim is in the box below. Select it all and copy it.',true)}});
+$('email').addEventListener('click',()=>{
+  $('mailhelp').hidden=true;if(!ready())return;
+  const doc=build();if(!doc)return;
+  const name=fname('pdf'),blob=doc.output('blob'),m=MODES[S.mode],f=follow(),extra=pdfReceipts();
+  const subject='Expenses, '+S.who+', '+dates();
+  const bodyT='Hello,\n\nPlease find attached my expenses for '+dates()+'.\n\n'+m.line+'\n'+m.claim+': '+money(total())+(f.length?'\n\nStill to follow:\n'+f.map(x=>'Expense '+x.n+' ('+x.m+'): '+x.l.join('; ')).join('\n'):'')+'\n\nThanks,\n'+S.who;
+  const desk=()=>{
+    const eml=name.replace(/\.pdf$/,'.eml');
+    last={name,blob,subject,body:bodyT,eml,src:makeEml(subject,bodyT,[{name,b:b64(doc.output('arraybuffer'))}].concat(extra))};
+    save(eml,last.src,'message/rfc822');$('mh-file').textContent=eml;$('mh-extra').textContent=extra.length?' Attach your PDF receipts as well.':'';$('mailhelp').hidden=false;say('');
+  };
+  const files=[new File([blob],name,{type:'application/pdf'})].concat(extra.map(a=>new File([Uint8Array.from(atob(a.b),c=>c.charCodeAt(0))],a.name,{type:'application/pdf'})));
+  let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files}))}catch(e){}
+  if(matchMedia('(pointer:coarse)').matches&&can){
+    say('Choose your email app, send it to '+ADDR+' and press send.');
+    navigator.share({files,title:subject,text:bodyT}).catch(e=>{if(e&&e.name==='AbortError')say('Email cancelled.',true);else desk()});return;
+  }
+  desk();
+});
+let armed=0;
+$('clear').addEventListener('click',()=>{const b=$('clear'),off=()=>{armed=0;b.textContent='Start a new claim';b.classList.remove('warn')};
+  if(!armed){armed=setTimeout(off,4000);b.textContent='Tap again to clear everything';b.classList.add('warn');return}
+  clearTimeout(armed);off();S.items.forEach(r=>r.rec.forEach(dropFile));S.items=[blank()];renderAll();touch();say('Ready for a new claim.')});
+
+/* start */
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.items)&&s.items.length)S={mode:MODES[s.mode]?s.mode:'card',who:s.who||'',role:s.role||'',items:s.items.map(r=>Object.assign(blank(),r))}}catch(e){}
+renderAll();
+(async()=>{const ids=S.items.flatMap(r=>r.rec);if(!ids.length)return;for(const id of ids){if(F[id])continue;const v=await dbDo('readonly',s=>s.get(id));if(v)F[id]=v}
+  S.items.forEach(r=>r.rec=r.rec.filter(id=>F[id]));render();persist()})();
+}
+</script>
+</body>
+</html>
