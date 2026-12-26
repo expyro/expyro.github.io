@@ -184,7 +184,7 @@ textarea.t{width:100%;min-height:76px;font-size:16px;border:1px solid var(--line
     <li>No alcohol, gambling, cash withdrawals, money transfers, gift cards or personal subscriptions.</li>
     <li>A Director must approve these before you spend: client entertainment, client related costs, accommodation, training, certification fees and any single purchase above £1,000.</li>
     <li>Receipts must be itemised. A card machine slip is not enough if an itemised receipt is available.</li>
-    <li><b>Card holders: complete this form for everything you spend on your expense card. If it is not completed, your card may be frozen until it is.</b></li>
+    <li><b>Card holders: complete this form for everything you spend on your expense card. If it is still not complete 24 hours after the purchase, your card will be frozen until it is.</b></li>
     <li>If you are unsure, ask before you spend.</li>
   </ul>
 </section>
@@ -197,11 +197,11 @@ const $=id=>document.getElementById(id);
 const ADDR='accounts@expyro.com';
 const MODES={
   card:{name:'Expyro expense card',claim:'Total card spend',line:'Paid on the Expyro expense card. Nothing to pay back.',
-    reminder:'<b>Send this by the end of the same working day.</b> Upload each receipt to Monzo as well. <b>If this form is not completed, your card may be frozen until it is.</b>'},
+    reminder:'<b>Send this by the end of the same working day.</b> Upload each receipt to Monzo as well. <b>If it is still not complete 24 hours after the purchase, your card will be frozen until it is.</b>'},
   own:{name:'Own money',claim:'Amount to pay back',line:'Paid with own money. To be paid back to the claimant.',
     reminder:'<b>The same rules apply as on an Expyro card.</b> You can only claim legitimate business spend, with a receipt, and with approval beforehand where it is needed.'}
 };
-const CATS=['Client entertainment','Managing agent admin fee','Meeting hospitality','Travel: train, Tube, bus or taxi','Parking','Accommodation','Materials','Tools','Training','Certification or compliance fee','Something else'];
+const CATS=['Client entertainment','Managing agent admin fee','Travel: train, Tube, bus or taxi','Parking','Accommodation','Materials','Tools','Training','Certification or compliance fee','Something else'];
 const PRE=['Client entertainment','Managing agent admin fee','Accommodation','Training','Certification or compliance fee'];
 const CLIENT=['Client entertainment','Managing agent admin fee'];
 const WORKS=['Fire risk assessments','Door inspections','Remedials','Replacement doorsets','Fire stopping','No specific work yet'];
@@ -313,7 +313,7 @@ const recalc=()=>{
   const L=live(),tot=L.reduce((s,r)=>s+p(r.amount),0),left=L.filter(r=>core(r).length+rest(r).length).length;
   $('bits').innerHTML=[['Expenses',L.length],['With a receipt',L.filter(r=>r.rec.length).length],['To finish',left]].map(b=>'<div>'+b[0]+'<b>'+b[1]+'</b></div>').join('');
   $('claim-k').textContent=MODES[S.mode].claim;$('claim-v').textContent=money(tot);
-  $('allneed').innerHTML=left?'<div class="need" style="margin-top:12px">'+(left===1?'One expense still needs':left+' expenses still need')+' some details. You can send the claim now and anything missing will be listed on it as "to follow".'+(S.mode==='own'?'':' Your card may be frozen until everything is in.')+'</div>':'';
+  $('allneed').innerHTML=left?'<div class="need" style="margin-top:12px">'+(left===1?'One expense still needs':left+' expenses still need')+' some details. You can send the claim now and anything missing will be listed on it as "to follow".'+(S.mode==='own'?'':' If anything is still missing 24 hours after the purchase, your card will be frozen until it is in.')+'</div>':'';
 };
 const DECL='I confirm this spend was wholly and exclusively for Expyro business, the details are accurate, and it includes no personal purchases or prohibited items.';
 const renderAll=()=>{
