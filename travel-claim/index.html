@@ -40,7 +40,7 @@ h1{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-si
       <div class="mark">E</div>
       <div>
         <h1>Travel claim calculator</h1>
-        <div class="sub">Expyro Fire Safety Group | Fuel, Mileage and Travel Policy v2</div>
+        <div class="sub">Expyro Fire Safety Group | Fuel, Mileage and Travel Policy v3</div>
       </div>
     </div>
     <div class="tag"><b>Rates checked against HMRC on 17th December 2026</b>Business journeys only, never commuting</div>
@@ -405,7 +405,7 @@ const claimText=o=>{
   const m=S.mode,c=MODES[m],rows=S.rows[m],L=[];
   L.push('EXPYRO TRAVEL CLAIM');
   L.push(c.name+': '+(S.who||'not entered'));
-  L.push('Claim type: '+c.who+', '+c.veh+' (Travel Policy v2, '+c.sec+')');
+  L.push('Claim type: '+c.who+', '+c.veh+' (Travel Policy v3, '+c.sec+')');
   L.push('Vehicle: '+(S.veh[m]||'not entered'));
   L.push('Claim month: '+(fmtMonth(S.period)||'not entered'));
   L.push('Rate: '+o.rate);
@@ -565,9 +565,9 @@ const makePdf=o=>{
   doc.setFillColor(255,158,27);doc.roundedRect(L,6,12,12,1.5,1.5,'F');
   doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(0,42,58);doc.text('E',L+6,14.6,{align:'center'});
   doc.setTextColor(255,255,255);doc.setFontSize(17);doc.text('EXPYRO TRAVEL CLAIM',L+17,12.5);
-  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(169,200,212);doc.text('Expyro Fire Safety Group | Fuel, Mileage and Travel Policy v2',L+17,18);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(169,200,212);doc.text('Expyro Fire Safety Group | Fuel, Mileage and Travel Policy v3',L+17,18);
   doc.text('Created '+todayText(),W-L,18,{align:'right'});
-  [[c.name,S.who||'Not entered'],['Claim type',c.who+', '+c.veh+' (Travel Policy v2, '+c.sec+')'],['Vehicle',S.veh[m]||'Not entered'],['Claim month',fmtMonth(S.period)||'Not entered'],['Rate',o.rate]].forEach(p=>{
+  [[c.name,S.who||'Not entered'],['Claim type',c.who+', '+c.veh+' (Travel Policy v3, '+c.sec+')'],['Vehicle',S.veh[m]||'Not entered'],['Claim month',fmtMonth(S.period)||'Not entered'],['Rate',o.rate]].forEach(p=>{
     doc.setFont('helvetica','normal');doc.setFontSize(9.5);
     const lines=doc.splitTextToSize(String(p[1]),W-L-50);
     doc.setFont('helvetica','bold');doc.setTextColor(93,107,114);doc.text(p[0],L,y);
